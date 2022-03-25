@@ -1,7 +1,4 @@
-# Tutorial
-
-This is a tutorial of the JMESPath language. JMESPath is a query
-language for JSON. You can extract and transform elements from a JSON
+JMESPath is a query  language for JSON. You can extract and transform elements from a JSON
 document. The examples below are interactive. You can change the
 JMESPath expressions and see the results update automatically.
 
@@ -68,8 +65,7 @@ a.b.c[0].d[1][0]
 }
 ```
 
-Slicing
--------
+# Slicing
 
 Slices allow you to select a contiguous subset of an array. If you've
 ever used slicing in python, then you already know how to use JMESPath
@@ -366,19 +362,14 @@ You can also just use `[]` on its own to flatten a list:
 
 ```jmespath
 []
-
-[
-
-:   [0, 1], 2, [3], 4, [5, [6, 7]]
-
-]
+[[0, 1], 2, [3], 4, [5, [6, 7]]]
 ```
 
 If you flattened the result of the expression again, `[][]`, you'd then
 get a result of `[0, 1, 2, 3, 4, 5, 6, 7]`. Try it out in the example
 above.
 
-### Filter Projections
+## Filter Projections
 
 Up to this point we've looked at:
 
@@ -407,19 +398,21 @@ A filter projection can be used to accomplish this:
 
 ```jmespath
 machines[?state=='running'].name
-
 {
-
-:   
-
-    "machines": [
-
-    :   {"name": "a", "state": "running"}, {"name": "b",
-        "state": "stopped"}, {"name": "b", "state":
-        "running"}
-
-    ]
-
+  "machines": [
+    {
+      "name": "a",
+      "state": "running"
+    },
+    {
+      "name": "b",
+      "state": "stopped"
+    },
+    {
+      "name": "b",
+      "state": "running"
+    }
+  ]
 }
 ```
 
@@ -433,8 +426,7 @@ A filter expression is defined for an array and has the general form
 spec details exactly what comparators are available and how they work,
 but the standard comparators are supported, i.e `==, !=, <, <=, >, >=`.
 
-Pipe Expressions
-----------------
+# Pipe Expressions
 
 Projections are an important concept in JMESPath. However, there are
 times when projection semantics are *not* what you want. A common
@@ -451,19 +443,27 @@ projection must stop. This is shown in the example below:
 
 ```jmespath
 people[*].first | [0]
-
 {
-
-:   
-
-    "people": [
-
-    :   {"first": "James", "last": "d"}, {"first": "Jacob",
-        "last": "e"}, {"first": "Jayden", "last": "f"},
-        {"missing": "different"}
-
-    ], "foo": {"bar": "baz"}
-
+  "people": [
+    {
+      "first": "James",
+      "last": "d"
+    },
+    {
+      "first": "Jacob",
+      "last": "e"
+    },
+    {
+      "first": "Jayden",
+      "last": "f"
+    },
+    {
+      "missing": "different"
+    }
+  ],
+  "foo": {
+    "bar": "baz"
+  }
 }
 ```
 
@@ -474,14 +474,12 @@ the pipe expression. The pipe expression is evaluated as:
     evaluate(people[*].first, inputData) -> ["James", "Jacob", "Jayden"]
     evaluate([0], ["James", "Jacob", "Jayden"]) -> "James"
 
-MultiSelect
------------
+# MultiSelect
 
 Up to this point, we've looked at JMESPath expressions that help to
 pare down a JSON document into just the elements you're interested in.
 This next concept,
-`multiselect lists <multiselectlist>`{.interpreted-text role="ref"} and
-`multiselect hashes <multiselecthash>`{.interpreted-text role="ref"}
+[`multiselect lists`](#multiselectlist) and [`multiselect hashes`](#multiselecthash)
 allow you to create JSON elements. This allows you to create elements
 that don't exist in a JSON document. A multiselect list creates a list
 and a multiselect hash creates a JSON object.
@@ -490,24 +488,27 @@ This is an example of a multiselect list:
 
 ```jmespath
 people[].[name, state.name]
-
 {
-
-:   
-
-    "people": [
-
-    :   
-
-        {
-
-        :   "name": "a", "state": {"name": "up"}
-
-        }, { "name": "b", "state": {"name": "down"} }, {
-        "name": "c", "state": {"name": "up"} }
-
-    ]
-
+  "people": [
+    {
+      "name": "a",
+      "state": {
+        "name": "up"
+      }
+    },
+    {
+      "name": "b",
+      "state": {
+        "name": "down"
+      }
+    },
+    {
+      "name": "c",
+      "state": {
+        "name": "up"
+      }
+    }
+  ]
 }
 ```
 
@@ -530,61 +531,64 @@ keys, `Name` and `State`, we could use this:
 
 ```jmespath
 people[].{Name: name, State: state.name}
-
 {
-
-:   
-
-    "people": [
-
-    :   
-
-        {
-
-        :   "name": "a", "state": {"name": "up"}
-
-        }, { "name": "b", "state": {"name": "down"} }, {
-        "name": "c", "state": {"name": "up"} }
-
-    ]
-
+  "people": [
+    {
+      "name": "a",
+      "state": {
+        "name": "up"
+      }
+    },
+    {
+      "name": "b",
+      "state": {
+        "name": "down"
+      }
+    },
+    {
+      "name": "c",
+      "state": {
+        "name": "up"
+      }
+    }
+  ]
 }
 ```
 
-Functions
----------
+# Functions
 
 JMESPath supports function expressions, for example:
 
 ```jmespath
 length(people)
-
 {
-
-:   
-
-    "people": [
-
-    :   
-
-        {
-
-        :   "name": "b", "age": 30, "state": {"name": "up"}
-
-        }, { "name": "a", "age": 50, "state": {"name":
-        "down"} }, { "name": "c", "age": 40, "state":
-        {"name": "up"} }
-
-    ]
-
+  "people": [
+    {
+      "name": "b",
+      "age": 30,
+      "state": {
+        "name": "up"
+      }
+    },
+    {
+      "name": "a",
+      "age": 50,
+      "state": {
+        "name": "down"
+      }
+    },
+    {
+      "name": "c",
+      "age": 40,
+      "state": {
+        "name": "up"
+      }
+    }
+  ]
 }
 ```
 
-Functions can be used to transform and filter data in powerful ways. The
-full list of functions can be found
-`here <builtin-functions>`{.interpreted-text role="ref"}, and the
-`function expression <functions>`{.interpreted-text role="ref"} spec has
-the complete details.
+[Functions](#functions) can be used to transform and filter data in powerful ways.
 
 Below are a few examples of functions.
 
@@ -592,24 +596,21 @@ This example prints the name of the oldest person in the `people` array:
 
 ```jmespath
 max_by(people, &age).name
-
 {
-
-:   
-
-    "people": [
-
-    :   
-
-        {
-
-        :   "name": "b", "age": 30
-
-        }, { "name": "a", "age": 50 }, { "name": "c", "age":
-        40 }
-
-    ]
-
+  "people": [
+    {
+      "name": "b",
+      "age": 30
+    },
+    {
+      "name": "a",
+      "age": 50
+    },
+    {
+      "name": "c",
+      "age": 40
+    }
+  ]
 }
 ```
 
@@ -647,17 +648,17 @@ mind when working with functions:
 -   If a function is called with the wrong number of arguments, an
     `invalid-arity` will occur.
 
-## Next Steps
+# Next Steps
 
 We've now seen an overview of the JMESPath language. The next things to
 do are:
 
--   See the [examples]. You'll see common
+-   See the [examples](#examples). You'll see common
     JMESPath expressions that go beyond the tutorial. You'll also see
     you how to combine multiple features together in order to best
     leverage JMESPath expressions.
 -   To actually start using JMESPath, pick the language of your choice,
-    and check out the [libraries] page for
+    and check out the [libraries](#libraries) page for
     more information on using JMESPath in the language of your choice.
 -   Read the [JMESPath Spec](#specification), which
     has the official ABNF grammar and full details of the semantics of
