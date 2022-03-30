@@ -619,7 +619,7 @@ below, the JMESPath expressions finds all elements in `myarray` that
 contains the string `foo`.
 
 ```jmespath
-myarray[?contains(@, 'foo') == [true]{.title-ref}]
+myarray[?contains(@, 'foo') == [true]]
 {
   "myarray": [
     "foo",
