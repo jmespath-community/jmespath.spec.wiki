@@ -129,7 +129,7 @@ then the slice is created in reverse order. For example:
 The above expression creates a slice but in reverse order.
 
 If you want all the details about how slices work, check out the
-[`slices`](#slices) in the specification.
+[`slices`](https://jmespath.site/#spec-slices) in the specification.
 
 # Projections
 
@@ -479,7 +479,7 @@ the pipe expression. The pipe expression is evaluated as:
 Up to this point, we've looked at JMESPath expressions that help to
 pare down a JSON document into just the elements you're interested in.
 This next concept,
-[`multiselect lists`](#multiselectlist) and [`multiselect hashes`](#multiselecthash)
+[`multiselect lists`](https://jmespath.site/#spec-multiselectlist) and [`multiselect hashes`](https://jmespath.site/#spec-multiselecthash)
 allow you to create JSON elements. This allows you to create elements
 that don't exist in a JSON document. A multiselect list creates a list
 and a multiselect hash creates a JSON object.
@@ -588,7 +588,7 @@ length(people)
 }
 ```
 
-[Functions](#functions) can be used to transform and filter data in powerful ways.
+[Functions](https://jmespath.site/#functions) can be used to transform and filter data in powerful ways.
 
 Below are a few examples of functions.
 
@@ -653,13 +653,13 @@ mind when working with functions:
 We've now seen an overview of the JMESPath language. The next things to
 do are:
 
--   See the [examples](#examples). You'll see common
+-   See the [examples](https://jmespath.site/#examples). You'll see common
     JMESPath expressions that go beyond the tutorial. You'll also see
     you how to combine multiple features together in order to best
     leverage JMESPath expressions.
 -   To actually start using JMESPath, pick the language of your choice,
-    and check out the [libraries](#libraries) page for
+    and check out the [libraries](https://jmespath.site/#libraries) page for
     more information on using JMESPath in the language of your choice.
--   Read the [JMESPath Spec](#specification), which
+-   Read the [JMESPath Spec](https://jmespath.site/#specification), which
     has the official ABNF grammar and full details of the semantics of
     the language.

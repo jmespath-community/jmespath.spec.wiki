@@ -203,14 +203,14 @@ reservations[].instances[].[tags[?Key=='Name'].Values[] | [0], type, state.name]
 ```
 
 The above example combines several JMESPath features including the
-[`flatten`](#flatten) operator, multiselect lists, filters, and pipes.
+[`flatten`](https://jmespath.site/#spec-flatten) operator, multiselect lists, filters, and pipes.
 
 The input data contains a top level key, "reservations", which is a
 list. Within each list, there is an "instances" key, which is also a
 list.
 
 The first thing we're doing here is creating a single list from
-multiple lists of instances. By using the [`flatten`](#flatten) 
+multiple lists of instances. By using the [`flatten`](https://jmespath.site/#spec-flatten) 
 we can take the two instances from the first list and the
 two instances from the second list, and combine them into a single list.
 Try changing the above expression to just `reservations[].instances[]`
@@ -235,7 +235,7 @@ From those filtered list elements we're going to take the `Values` key
 and flatten the list. Finally, the `| [0]` will take the entire list and
 extract the 0th element.
 
-### Filtering and Selecting Nested Data
+## Filtering and Selecting Nested Data
 
 In this example, we're going to look at how you can filter nested
 hashes.
@@ -490,7 +490,7 @@ and creates a projection such that the multiselect hash
 `{Key: Key, Size: Size}` will be applied to each element in the list.
 
 There are other functions that take expression types that are similar to
-`sort_by` including [`min_by`](#min_by) and [`max_by`](#max_by).
+`sort_by` including [`min_by`](https://jmespath.site/#functions-min_by) and [`max_by`](https://jmespath.site/#functions-max_by).
 
 # Pipes
 
@@ -530,7 +530,7 @@ each separated by the pipe character `|`. The first expression is
 familiar to us, it's similar to the first example on this page. The
 second part of the expression, `sort(@)`, is similar to the `sort_by`
 function we saw in the previous section. The `@` token is used to refer
-to the current element. The [`sort`](#sort)
+to the current element. The [`sort`](https://jmespath.site/#functions-sort)
 function takes a single parameter which is an array. If the input JSON
 document was a hash, and we wanted to sort the `foo` key, which was an
 array, we could just use `sort(foo)`. In this scenario, the input JSON
