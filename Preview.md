@@ -90,7 +90,7 @@ resulting in `["John", "Germany", "Orange"]`.
 
 The second array – corresponding to the second column of the table – contains `["Marc", "France", "Apple"]`.
 
-# String Slices
+## String Slices
 
 Using `slice-expression` to slice strings is popular in modern programming languages. JMESPath Community supports slicing strings using the same syntax:
 
