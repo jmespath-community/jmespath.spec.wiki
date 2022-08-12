@@ -34,3 +34,58 @@ Instead, `let()` defined the identifier `first_choice` has taking the value of t
 ```
 
 Therefore, when evaluating the `filter-expression`, the `first_choice` identifier is indeed defined, and produces the correct result.
+
+## Arithmetic Expressions
+
+JMESPath Community now supports [`arithmetic-expression`](https://github.com/jmespath-community/jmespath.spec/discussions/25#discussioncomment-3277652) syntax with the usual operators.
+
+
+```jmespath-preview {.active}
+{ a: a, b: b, c: b × `2` } | a ÷ ( b − c)
+{
+  "a": 40,
+  "b": 2
+}
+```
+
+## Object Manipulation Functions
+
+As a JSON query language, JMESPath Community now supports [functions to manipulate JSON objects](https://github.com/jmespath-community/jmespath.spec/discussions/47#discussioncomment-3308897).
+
+The `items()` function allows you to _deconstruct_ a JSON object to its key and values,
+whereas the `from_items()` function will combine two arrays into a single JSON object.
+
+```jmespath-preview {.active}
+from_items(items(@))
+{
+  "foo": "lorem",
+  "bar": "ipsum",
+  "baz": "dolor"
+}
+```
+
+The `zip()` function comes the Python language. It combines two or more arrays into a set of arrays,
+each of which contains the _i_th indexed item from each indivual array.
+
+For better understanding, consider the following example:
+
+```jmespath-preview {.active}
+zip(people, country, fruits)
+{
+  "fruits": ["Orange", "Apple", "Strawberry"],
+  "people": ["John", "Marc", "Paul"],
+  "country": ["Germany", "France", "USA" ]
+}
+```
+
+Think of the three `fruits`, `people` and `country` arrays as being _rows_ in a table.
+Each array has a number of items that you can think of as being the _columns_ in the table.
+
+The `zip()` function will create as many arrays as there are full columns, each of which
+will contain the items found in each row of the table.
+
+So, the first array – corresponding to the first column of the table – will contain
+one item from the `people` row, one item from the `country` row and finally one item from the `fruits` row,
+resulting in `["John", "Germany", "Orange"]`.
+
+The second array – corresponding to the second column of the table – contains `["Marc", "France", "Apple"]`.
