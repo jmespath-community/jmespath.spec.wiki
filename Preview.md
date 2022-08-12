@@ -89,3 +89,17 @@ one item from the `people` row, one item from the `country` row and finally one 
 resulting in `["John", "Germany", "Orange"]`.
 
 The second array – corresponding to the second column of the table – contains `["Marc", "France", "Apple"]`.
+
+# String Slices
+
+Using `slice-expression` to slice strings is popular in modern programming languages. JMESPath Community supports slicing strings using the same syntax:
+
+```jmespath-preview {.active}
+foo[:4]
+{
+  foo: "Hello, world!"
+}
+```
+
+**Note**: `slice-expression` applied to JSON arrays result in a _projection_. Applying a `slice-expression` to a JSON string, however, produces a JSON string.
+
