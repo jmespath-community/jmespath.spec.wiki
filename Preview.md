@@ -98,6 +98,7 @@ Using `slice-expression` to slice strings is popular in modern programming langu
 foo[:4]
 {
   "foo": "Hello, world!"
+  "bar": ["h", "e", "l", "l", "o", " ", "w", "o", "r", "l", "d", "!"]
 }
 ```
 
