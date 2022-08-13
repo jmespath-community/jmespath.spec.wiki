@@ -104,3 +104,18 @@ foo[:4]
 
 **Note**: `slice-expression` applied to JSON arrays result in a _projection_. Applying a `slice-expression` to a JSON string, however, produces a JSON string.
 
+## Groups
+
+Using the [`group_by()` function](https://github.com/jmespath-community/jmespath.spec/discussions/96#discussion-4282156), you can group collection of objects with specific criteria:
+
+```jmespath-preview {.active}
+group_by(items, &spec.nodeName)
+{
+  "items": [
+    { "spec": { "nodeName": "node_01", "other": "values_01" } },
+    { "spec": { "nodeName": "node_02", "other": "values_02" } },
+    { "spec": { "nodeName": "node_03", "other": "values_03" } },
+    { "spec": { "nodeName": "node_01", "other": "values_04" } }
+  ]
+}
+```
