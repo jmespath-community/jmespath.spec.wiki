@@ -97,7 +97,7 @@ Using `slice-expression` to slice strings is popular in modern programming langu
 ```jmespath-preview {.active}
 foo[:4]
 {
-  "foo": "Hello, world!"
+  "foo": "Hello, world!",
   "bar": ["h", "e", "l", "l", "o", " ", "w", "o", "r", "l", "d", "!"]
 }
 ```
