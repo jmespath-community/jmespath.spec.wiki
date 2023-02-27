@@ -4,14 +4,14 @@ compliance level. The compliance level is based on which compliance tests the li
 Language    | Name                                                              | Compliance Level
 ----------- | ----------------------------------------------------------------- | ------------------
 C++         | [jmespath.cpp](https://github.com/robertmrk/jmespath.cpp)         | Fully compliant
-.NET        | [jmespath.net](https://github.com/jdevillard/JmesPath.Net)        | [](https://img.shields.io/badge/JMESPath%20Community-100%25-yellowgreen)
+.NET        | [jmespath.net](https://github.com/jdevillard/JmesPath.Net)        | ![](https://img.shields.io/badge/JMESPath%20Community-100%25-yellowgreen)
 Elixir      | [ex-jmes](https://github.com/stephan83/ex-jmes)                   | Fully compliant
-Go          | [go-jmespath](https://github.com/jmespath-community/go-jmespath)  | [](https://img.shields.io/badge/JMESPath%20Community-100%25-yellowgreen)
+Go          | [go-jmespath](https://github.com/jmespath-community/go-jmespath)  | ![](https://img.shields.io/badge/JMESPath%20Community-100%25-yellowgreen)
 Java        | [jmespath-java](https://github.com/burtcorp/jmespath-java)        | Fully compliant
 Lua         | [jmespath.lua](https://github.com/jmespath/jmespath.lua)          | Fully compliant
 Javascript  | [jmespath.js](https://github.com/jmespath/jmespath.js)            | Fully compliant
 PHP         | [jmespath.php](https://github.com/jmespath/jmespath.php)          | Fully compliant
-Python      | [jmespath.py](https://github.com/jmespath-community/jmespath.py)  | [](https://img.shields.io/badge/JMESPath%20Community-100%25-yellowgreen)
+Python      | [jmespath.py](https://github.com/jmespath-community/jmespath.py)  | ![](https://img.shields.io/badge/JMESPath%20Community-100%25-yellowgreen)
 Ruby        | [jmespath.rb](https://github.com/trevorrowe/jmespath.rb)          | Fully compliant
 Rust        | [jmespath.rs](https://github.com/mtdowling/jmespath.rs)           | Fully compliant
 TypeScript  | [jmespath-ts](https://github.com/nanoporetech/jmespath-ts)        | Fully compliant
