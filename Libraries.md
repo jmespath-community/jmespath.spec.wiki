@@ -1,5 +1,8 @@
 The JMESPath specification is implemented in various languages. Each list below shows JMESPath libraries as well as the
-compliance level. The compliance level is based on which compliance tests the library can pass.
+compliance level. The compliance level is based on which compliance tests the library can pass and as reported by their respective authors.
+
+- _Fully compliant_: means compliant with respect to the [original version](https://jmespath.org) of JMESPath.
+- ![https://img.shields.io/badge/JMESPath%20Community-100%25-yellowgreen]: means compliant with respect to the new JMESPath Community specifications.
 
 Language    | Name                                                              | Compliance Level
 ----------- | ----------------------------------------------------------------- | ------------------
