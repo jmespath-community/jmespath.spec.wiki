@@ -14,7 +14,7 @@ Java        | [jmespath-java](https://github.com/burtcorp/jmespath-java)        
 Lua         | [jmespath.lua](https://github.com/jmespath/jmespath.lua)          | Fully compliant
 Javascript  | [jmespath.js](https://github.com/jmespath/jmespath.js)            | Fully compliant
 PHP         | [jmespath.php](https://github.com/jmespath/jmespath.php)          | Fully compliant
-Python      | [jmespath.py](https://github.com/jmespath-community/python-jmespath)  | ![](https://img.shields.io/badge/JMESPath%20Community-100%25-yellowgreen)
+Python      | [python-jmespath](https://github.com/jmespath-community/python-jmespath)  | ![](https://img.shields.io/badge/JMESPath%20Community-100%25-yellowgreen)
 Ruby        | [jmespath.rb](https://github.com/trevorrowe/jmespath.rb)          | Fully compliant
 Rust        | [jmespath.rs](https://github.com/mtdowling/jmespath.rs)           | Fully compliant
 TypeScript  | [typescript-jmespath](https://github.com/jmespath-community/typescript-jmespath)        | ![](https://img.shields.io/badge/JMESPath%20Community-100%25-yellowgreen)
