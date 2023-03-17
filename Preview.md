@@ -14,7 +14,7 @@ The second argument is an `expression-type` that is evaluated against the curren
 
 Consider the following example:
 
-```jmespath-preview {.active}
+```jmespath {.active}
 let( {first_choice: first_choice}, &states[?name==first_choice].cities[] )
 {"first_choice": "WA",
  "states": [
@@ -40,7 +40,7 @@ Therefore, when evaluating the `filter-expression`, the `first_choice` identifie
 JMESPath Community now supports [`arithmetic-expression`](https://github.com/jmespath-community/jmespath.spec/discussions/25#discussioncomment-3277652) syntax with the usual operators.
 
 
-```jmespath-preview {.active}
+```jmespath {.active}
 { a: a, b: b, c: b × `2` } | a ÷ ( b − c)
 {
   "a": 40,
@@ -55,7 +55,7 @@ As a JSON query language, JMESPath Community now supports [functions to manipula
 The `items()` function allows you to _deconstruct_ a JSON object to its key and values,
 whereas the `from_items()` function will combine two arrays into a single JSON object.
 
-```jmespath-preview {.active}
+```jmespath {.active}
 from_items(items(@))
 {
   "foo": "lorem",
@@ -69,7 +69,7 @@ each of which contains the _i_th indexed item from each indivual array.
 
 For better understanding, consider the following example:
 
-```jmespath-preview {.active}
+```jmespath {.active}
 zip(people, country, fruits)
 {
   "fruits": ["Orange", "Apple", "Strawberry"],
@@ -94,7 +94,7 @@ The second array – corresponding to the second column of the table – contain
 
 Using `slice-expression` to slice strings is popular in modern programming languages. JMESPath Community supports slicing strings using the same syntax:
 
-```jmespath-preview {.active}
+```jmespath {.active}
 foo[:4]
 {
   "foo": "Hello, world!",
@@ -108,7 +108,7 @@ foo[:4]
 
 Using the [`group_by()` function](https://github.com/jmespath-community/jmespath.spec/discussions/96#discussion-4282156), you can group collection of objects with specific criteria:
 
-```jmespath-preview {.active}
+```jmespath {.active}
 group_by(items, &spec.nodeName)
 {
   "items": [
