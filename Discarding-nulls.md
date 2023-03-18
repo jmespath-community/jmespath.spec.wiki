@@ -37,12 +37,12 @@ This requires a way to split keys from their values, operate on the values using
 The following expressions are needed:
 
 - `` keys(@) `` to extract the key from the object.
-- `` values(@)[*]. from_items( items(@)[?@[1]] ) `` to discard all _falsy_ values, that include both `null` and empty strings.
+- `` values(@)[*].from_items( items(@)[?@[1]] ) `` to discard all _falsy_ values, that include both `null` and empty strings.
 
 
 Given those two expressions, the `let()` function lets you create a scope to hold both keys and computed values, and operate on them using an `expression-type`:
 
-`` let( {k:keys(@), v:values(@)[*]. from_items( items(@)[?@[1]] )}, &… ) ``
+`` let( { k:keys(@), v:values(@)[*].from_items( items(@)[?@[1]] ) }, &… ) ``
 
 The first argument to the `let()` function creates a `multi-select-hash` scope with two properties, `k` and `v` that hold the keys from the original input and the newly computed values respectively.
 
@@ -50,6 +50,6 @@ The second argument to the `let()` function is an `expression-type` that can be 
 
 To reconstruct an object from a given set of keys and values, use the following expression:
 
-`` from_items( {k:k, v:v}.zip(k, v) ) ``
+`` from_items( { k:k, v:v }.zip(k, v) ) ``
 
 > **Note**: the `let()` function is currently being discussed and subject to change. However, lexical scoping using some form of a let expression will still be possible.
