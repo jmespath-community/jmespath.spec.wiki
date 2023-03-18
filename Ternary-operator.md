@@ -20,8 +20,8 @@ x ? y : z
 ## How to
 
 JMESPath supports logical operators with
-[Or Expression](https://jmespath-unofficial.github.io/jmespath.site/specification.html#or-expressions) `||` and
-[And Expressions](https://jmespath-unofficial.github.io/jmespath.site/specification.html#and-expressions) `&&`.
+[Or Expression](https://jmespath.site/#spec-or-expressions) `||` and
+[And Expressions](https://jmespath.site/#spec-and-expressions) `&&`.
 
 JMESPath has a peculiar concept of _falsy_ values.
 A _falsy_ value corresponds to any of the following
