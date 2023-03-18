@@ -1,7 +1,7 @@
 ## Problem statement
 
 Discarding `null` values is a surprisingly frequently requested feature from JMESPath.
-The canonical answer is to use the `merge()` function and let external deserializers discard / irgnore those values.
+The canonical answer is to use the `merge()` function and let external deserializers discard / ignore those values.
 
 That said, the `items()`, `from_items()` and `zip()` functions let you build primitives to achieve this.
 
