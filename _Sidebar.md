@@ -1,0 +1,3 @@
+- [Frequently used patterns]()
+  - [Discarding null values](./discarding-nulls.md)
+  - [Ternary operator](./ternary-operator.md)
