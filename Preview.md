@@ -1,11 +1,11 @@
 
 # Lexical Scopes
 
-JMESPath Community introduces the [`let()`](https://github.com/jmespath-community/jmespath.spec/discussions/24) function
+JMESPath Community introduces the [`let-expression`](https://github.com/jmespath-community/jmespath.spec/blob/main/jep-011a-lexical-scope.md) function
 to supports nested lexical scopes.
 
 ```
-any let(object scope, expression->any expr)
+let $foo = bar in {a: myvar, b: $foo}
 ```
 
 The first argument is a JSON object that introduces a new lexical scope.
@@ -15,7 +15,7 @@ The second argument is an `expression-type` that is evaluated against the curren
 Consider the following example:
 
 ```jmespath {.active}
-let( {first_choice: first_choice}, &states[?name==first_choice].cities[] )
+let $first_choice = first_choice in states[?name == $first_choice].cities[]
 {"first_choice": "WA",
  "states": [
    {"name": "WA", "cities": ["Seattle", "Bellevue", "Olympia"]},
