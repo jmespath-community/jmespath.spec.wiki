@@ -50,4 +50,4 @@ The second part to the `let-expression` is an `expression` that can be used to o
 
 To reconstruct an object from a given set of keys and values, use the following expression:
 
-`` zip($k, $v) ) ``
+`` zip($k, $v) ``
