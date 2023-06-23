@@ -15,9 +15,9 @@ Given:
 
 The following expressions can be useful:
 
-- `` from_items( items(@) [? @[1]!=`null` ]  ) `` returns `` { "a": 1, "b": "" }
-- `` from_items( items(@) [? @[1]!='' ]  ) `` returns `` { "a": 1, "c": null }
-- `` from_items( items(@) [? @[1] ]  ) `` returns `` { "a": 1 }
+- `` from_items( items(@) [? @[1]!=`null` ]  ) `` returns `` { "a": 1, "b": "" } ``
+- `` from_items( items(@) [? @[1]!='' ]  ) `` returns `` { "a": 1, "c": null } ``
+- `` from_items( items(@) [? @[1] ]  ) `` returns `` { "a": 1 } ``
 
 ### More complex objects
 
@@ -51,3 +51,7 @@ The second part to the `let-expression` is an `expression` that can be used to o
 To reconstruct an object from a given set of keys and values, use the following expression:
 
 `` zip($k, $v) ``
+
+Here is the full expression:
+
+`` let $k = keys(@), $v = values(@)[*].from_items( items(@)[?@[1]] ) in zip($k, $v) ``
