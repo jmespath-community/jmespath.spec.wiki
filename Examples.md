@@ -8,7 +8,7 @@ value is greater than 20, we're creating a sub list of the name and age
 values.
 
 ```jmespath
-people[?age > [20]].[name, age]
+people[?age > `20`].[name, age]
 {
   "people": [
     {
@@ -39,7 +39,7 @@ greater than `20`. If instead we want to create the same hash structure
 but only include the `age` and `name` key, we can instead say:
 
 ```jmespath
-people[?age > [20]].{name: name, age: age}
+people[?age > `20`].{name: name, age: age}
 {
   "people": [
     {
